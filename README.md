@@ -3,8 +3,6 @@
 Simple benchmarks comparing **Python 3.14’s free-threaded (no-GIL)** build against the traditional **GIL-enabled** Python.  
 These scripts highlight where the removal of the Global Interpreter Lock helps — and where it doesn’t.
 
----
-
 ## What's This About?
 
 Python 3.14 introduced **official support for free-threading**, allowing true parallel execution of Python code without the Global Interpreter Lock (GIL).  
@@ -12,8 +10,6 @@ Python 3.14 introduced **official support for free-threading**, allowing true pa
 This repository provides small, focused benchmark scripts that compare **multi-threaded performance** between:
 - **Standard Python (with GIL)**, and  
 - **Free-threaded Python 3.14 (no GIL)**  
-
----
 
 ## Quick Start
 
@@ -43,7 +39,6 @@ python3.14 test_gil_workers.py
 **Result:** ✅ *3–4× faster* with free-threading  
 **Why:** Fully Python-level computation benefits from true parallelism.
 
----
 
 ### 2. `test_training.py`
 **Purpose:** Simulated ML batch training with heavy arithmetic loops  
@@ -51,7 +46,6 @@ python3.14 test_gil_workers.py
 **Result:** ✅ *3–4× faster* with free-threading  
 **Why:** CPU-bound Python math scales well with multiple threads.
 
----
 
 ### 3. `test_augmentation.py`
 **Purpose:** Image augmentation with Pillow  
@@ -59,7 +53,6 @@ python3.14 test_gil_workers.py
 **Result:** ⚠️ *No speedup* with free-threading  
 **Why:** Pillow already releases the GIL during C-level operations — GIL removal has minimal effect.
 
----
 
 ### 4. `test_gil_workers.py`
 **Purpose:** Simple threaded countdown loop  
@@ -67,7 +60,6 @@ python3.14 test_gil_workers.py
 **Result:** ✅ *3–4× faster* with free-threading  
 **Why:** Demonstrates performance boost on tight Python loops.
 
----
 
 ### 5. `test_dataloader.py`
 **Purpose:** PyTorch-style data loading benchmark  
